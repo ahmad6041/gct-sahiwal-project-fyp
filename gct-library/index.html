@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GCT Sahiwal – Library Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="site-header">
+    <div class="container">
+      <a href="../index.html" class="brand">
+        <img src="../assets/logo/college logo.jpg" alt="Government College of Technology Sahiwal crest" class="brand-mark">
+        <span class="brand-text">Government College<br>of Technology, Sahiwal
+          <small>AFFILIATED WITH TEVTA</small>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li class="has-submenu">
+          <a href="../about.html">About</a>
+          <ul class="nav-submenu">
+            <li><a href="../about.html#about">About GCT</a></li>
+            <li><a href="../about.html#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="../about.html#programs">Programs</a></li>
+            <li><a href="../about.html#facilities">Facilities</a></li>
+            <li><a href="../about.html#tender">Tenders &amp; Procurement</a></li>
+          </ul>
+        </li>
+        <li><a href="../programs.html">Programs</a></li>
+        <li><a href="../gct-sports/index.html">Sports</a></li>
+        <li><a href="index.html">Library</a></li>
+        <li><a href="../faculty.html">Faculty</a></li>
+        <li class="has-submenu">
+          <a href="../admissions.html">Admissions &amp; Notices</a>
+          <ul class="nav-submenu">
+            <li><a href="../admissions.html#apply">Apply</a></li>
+            <li><a href="../admissions.html#eligibility">Eligibility</a></li>
+            <li><a href="../admissions.html#notices">Notices</a></li>
+            <li><a href="../admissions.html#documents">Documents</a></li>
+          </ul>
+        </li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="../login.html">Portal</a></li>
+        </ul>
+      </nav>
+      <img src="../assets/logo/tevta.png" alt="TEVTA crest" class="brand-mark brand-mark-right">
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </header>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-book-open" viewBox="0 0 24 24">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+        </symbol>
+        <symbol id="i-search" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+        </symbol>
+        <symbol id="i-user" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+        </symbol>
+        <symbol id="i-file" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6M16 13H8M16 17H8" />
+        </symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 16v-4M12 8h.01" />
+        </symbol>
+        <symbol id="i-home" viewBox="0 0 24 24">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+            <path d="M9 22V12h6v10" />
+        </symbol>
+        <symbol id="i-gear" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="3" />
+            <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </symbol>
+        <symbol id="i-laptop" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" />
+        </symbol>
+        <symbol id="i-flask" viewBox="0 0 24 24">
+            <path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2l-6-10V3" />
+        </symbol>
+        <symbol id="i-chart" viewBox="0 0 24 24">
+            <path d="M12 20V10M18 20V4M6 20v-4" />
+        </symbol>
+        <symbol id="i-plus" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v8M8 12h8" />
+        </symbol>
+        <symbol id="i-users" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+            <circle cx="12" cy="12" r="3" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+        </symbol>
+        <symbol id="i-right" viewBox="0 0 24 24">
+            <path d="M9 18l6-6-6-6" />
+        </symbol>
+        <symbol id="i-left" viewBox="0 0 24 24">
+            <path d="M15 18l-6-6 6-6" />
+        </symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24">
+            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z" />
+            <circle cx="12" cy="10" r="3" />
+        </symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24">
+            <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+        </symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <path d="M22 6l-10 7L2 6" />
+        </symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 6v6l4 2" />
+        </symbol>
+        <symbol id="i-tablet" viewBox="0 0 24 24">
+            <rect x="5" y="2" width="14" height="20" rx="2" />
+            <path d="M12 18h.01" />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+            <path
+                d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </symbol>
+        <symbol id="i-id" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="2" />
+            <circle cx="8.5" cy="12" r="2" />
+            <path d="M14 10h5M14 14h5" />
+        </symbol>
+        <symbol id="i-fb" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+        </symbol>
+        <symbol id="i-tw" viewBox="0 0 24 24">
+            <path
+                d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z" />
+        </symbol>
+        <symbol id="i-yt" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="14" rx="4" />
+            <path d="M10 9l5 3-5 3z" />
+        </symbol>
+        <symbol id="i-in" viewBox="0 0 24 24">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
+            <circle cx="4" cy="4" r="2" />
+        </symbol>
+    </svg>
+    
+
+    <section class="hero">
+        <div class="hero-img"><img src="assets/hero-photo.jpg" alt=""></div>
+        <div class="stripe"></div>
+        <div class="wrap heroin">
+            <p class="kick"><i></i>GCT SAHIWAL<i></i></p>
+            <h1>Library <span>Portal</span></h1>
+            <p class="lead">Access knowledge, build your future.</p>
+            <p class="sub">Explore our digital library, search books, journals, and academic resources from anywhere,
+                anytime.</p>
+            <form class="search" id="heroSearch"><svg class="i ">
+                    <use href="#i-book-open" />
+                </svg><input type="text" placeholder="Search for books, authors, or subjects..."
+                    aria-label="Search"><button type="submit" aria-label="Search"><svg class="i ">
+                        <use href="#i-search" />
+                    </svg></button></form>
+            <div class="stats">
+                <div><svg class="i ">
+                        <use href="#i-book-open" />
+                    </svg><b>10,000+<small>Books</small></b></div>
+                <div><svg class="i ">
+                        <use href="#i-tablet" />
+                    </svg><b>500+<small>E-Books</small></b></div>
+                <div><svg class="i ">
+                        <use href="#i-file" />
+                    </svg><b>100+<small>Journals</small></b></div>
+                <div><svg class="i ">
+                        <use href="#i-clock" />
+                    </svg><b>24/7<small>Access</small></b></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="wrap grid">
+        <aside class="side">
+            <nav><a href="#" class="active"><svg class="i ">
+                        <use href="#i-home" />
+                    </svg><span>Dashboard</span></a><a href="#" class=""><svg class="i ">
+                        <use href="#i-search" />
+                    </svg><span>Search Books</span></a><a href="#" class=""><svg class="i ">
+                        <use href="#i-tablet" />
+                    </svg><span>E-Books</span></a><a href="#" class=""><svg class="i ">
+                        <use href="#i-file" />
+                    </svg><span>E-Journals</span></a><a href="#" class=""><svg class="i ">
+                        <use href="#i-user" />
+                    </svg><span>My Account</span></a><a href="#" class=""><svg class="i ">
+                        <use href="#i-file" />
+                    </svg><span>Issued Books</span></a><a href="#" class=""><svg class="i ">
+                        <use href="#i-calendar" />
+                    </svg><span>Reservations</span></a><a href="#" class=""><svg class="i ">
+                        <use href="#i-info" />
+                    </svg><span>Library Rules</span></a></nav>
+            <div class="quote">
+                <p>“A library is a<br>hospital for the mind.”</p>
+                <img src="assets/stack-books.png" alt="" class="stackimg">
+                <div class="wave"></div>
+            </div>
+        </aside>
+
+        <section class="center">
+            <div class="feats"><a href="#" class="feat blue"><span class="ficon"><svg class="i ">
+                            <use href="#i-book-open" />
+                        </svg></span>
+                    <h3>Browse Books</h3>
+                    <p>Find and explore our vast collection of books and learning materials.</p><span class="go"><svg
+                            class="i ">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </a><a href="#" class="feat green"><span class="ficon"><svg class="i ">
+                            <use href="#i-tablet" />
+                        </svg></span>
+                    <h3>Digital Library</h3>
+                    <p>Access e-books, e-journals and online resources anytime.</p><span class="go"><svg class="i ">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </a><a href="#" class="feat blue"><span class="ficon"><svg class="i ">
+                            <use href="#i-search" />
+                        </svg></span>
+                    <h3>Search Catalog</h3>
+                    <p>Quickly find books, authors, subjects and more.</p><span class="go"><svg class="i ">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </a><a href="#" class="feat green"><span class="ficon"><svg class="i ">
+                            <use href="#i-user" />
+                        </svg></span>
+                    <h3>My Account</h3>
+                    <p>Manage your loans, reservations and profile.</p><span class="go"><svg class="i ">
+                            <use href="#i-arrow" />
+                        </svg></span>
+                </a></div>
+            <div class="sec-h">
+                <h2>Book Categories</h2><a href="#">View All Categories <svg class="i ">
+                        <use href="#i-arrow" />
+                    </svg></a>
+            </div>
+            <div class="cats"><a href="#" class="cat"><span class="cicon b"><svg class="i ">
+                            <use href="#i-gear" />
+                        </svg></span><b>Engineering & Technology</b><small>(2,450)</small></a><a href="#"
+                    class="cat"><span class="cicon g"><svg class="i ">
+                            <use href="#i-laptop" />
+                        </svg></span><b>Computer Information Technology</b><small>(1,230)</small></a><a href="#" class="cat"><span
+                        class="cicon b"><svg class="i ">
+                            <use href="#i-flask" />
+                        </svg></span><b>Science & Mathematics</b><small>(980)</small></a><a href="#" class="cat"><span
+                        class="cicon b"><svg class="i ">
+                            <use href="#i-book-open" />
+                        </svg></span><b>Arts & Humanities</b><small>(650)</small></a><a href="#" class="cat"><span
+                        class="cicon b"><svg class="i ">
+                            <use href="#i-chart" />
+                        </svg></span><b>Business & Management</b><small>(540)</small></a><a href="#" class="cat"><span
+                        class="cicon g"><svg class="i ">
+                            <use href="#i-plus" />
+                        </svg></span><b>Medical & Health</b><small>(320)</small></a><a href="#" class="cat"><span
+                        class="cicon b"><svg class="i ">
+                            <use href="#i-users" />
+                        </svg></span><b>Social Sciences</b><small>(410)</small></a><a href="#" class="cat"><span
+                        class="cicon g"><svg class="i ">
+                            <use href="#i-book-open" />
+                        </svg></span><b>General Knowledge</b><small>(300)</small></a></div>
+            <div class="lower">
+                <div class="how">
+                    <div class="sec-h small">
+                        <h2>How It Works</h2>
+                    </div>
+                    <div class="steps">
+                        <div class="step"><span class="num">1</span><b>Search</b><small>Find your required book or
+                                resource.</small></div><span class="arr">→</span>
+                        <div class="step"><span class="num">2</span><b>Login</b><small>Use your library account.</small>
+                        </div><span class="arr">→</span>
+                        <div class="step"><span class="num">3</span><b>Borrow</b><small>Request or reserve the
+                                book.</small></div><span class="arr">→</span>
+                        <div class="step"><span class="num">4</span><b>Read &amp; Learn</b><small>Access knowledge and
+                                grow.</small></div>
+                    </div>
+                </div>
+                <div class="latest">
+                    <div class="sec-h small">
+                        <h2><svg class="i ">
+                                <use href="#i-book-open" />
+                            </svg> Latest Books</h2><a href="#">View All <svg class="i ">
+                                <use href="#i-arrow" />
+                            </svg></a>
+                    </div>
+                    <div class="carousel"><button class="nv" id="prev" aria-label="Previous"><svg class="i ">
+                                <use href="#i-left" />
+                            </svg></button>
+                        <div class="books" id="books">
+                            <div class="book"><img src="assets/cover-1.png" alt=""><b>Data Structures &amp;
+                                    Algorithms</b><small>S. T. Tan</small><em>Available</em></div>
+                            <div class="book"><img src="assets/cover-2.png" alt=""><b>Electrical Machines</b><small>B.
+                                    L. Theraja</small><em>Available</em></div>
+                            <div class="book"><img src="assets/cover-3.png" alt=""><b>Web Development with
+                                    PHP</b><small>Jon Duckett</small><em>Available</em></div>
+                            <div class="book"><img src="assets/cover-4.png" alt=""><b>Machine Learning
+                                    Basics</b><small>R. R. Chaudhari</small><em>Available</em></div>
+                        </div><button class="nv" id="next" aria-label="Next"><svg class="i ">
+                                <use href="#i-right" />
+                            </svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="right">
+            <div class="card login">
+                <h3><svg class="i ">
+                        <use href="#i-user" />
+                    </svg> Library Member Login</h3>
+                <form id="loginForm"><label class="field"><svg class="i ">
+                            <use href="#i-id" />
+                        </svg><input type="text" placeholder="CNIC / Roll No." required></label>
+                    <label class="field"><svg class="i ">
+                            <use href="#i-lock" />
+                        </svg><input type="password" id="pw" placeholder="Password" required><button type="button"
+                            id="eye" aria-label="Show password"><svg class="i ">
+                                <use href="#i-eye" />
+                            </svg></button></label>
+                    <button class="btn-green" type="submit">Login</button>
+                </form>
+                <a href="#" class="fp">Forgot Password?</a>
+                <p class="nm">New Member? <a href="#">Register Here</a></p>
+            </div>
+            <div class="card ql">
+                <h3><svg class="i ">
+                        <use href="#i-link" />
+                    </svg> Quick Links</h3><a href="#">Library Rules &amp; Regulations<svg class="i ">
+                        <use href="#i-right" />
+                    </svg></a><a href="#">Online Book Request<svg class="i ">
+                        <use href="#i-right" />
+                    </svg></a><a href="#">Contact Library Staff<svg class="i ">
+                        <use href="#i-right" />
+                    </svg></a><a href="#">FAQ's<svg class="i ">
+                        <use href="#i-right" />
+                    </svg></a>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GOVERNMENT COLLEGE OF TECHNOLOGY, SAHIWAL</h4>
+          <p class="small">A public-sector technical institution affiliated with the Technical Education &amp; Vocational Training Authority (TEVTA), Punjab, offering three-year Diploma of Associate Engineering (DAE) programs.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>SITE</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About the college</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="admissions.html">Admissions &amp; notices</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>STUDENTS</h4>
+          <ul>
+            <li><a href="login.html">Attendance</a></li>
+            <li><a href="gct-library/index.html">Library</a></li>
+            <li><a href="gct-sports/index.html">Sports</a></li>
+            <li><a href="login.html">Student portal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CONTACT</h4>
+          <ul>
+            <li>Old Harapa Rd, Sahiwal, 57040</li>
+            <li>040-4552630</li>
+            <li>info@gct-sahiwal.edu.pk</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Government College of Technology. All rights reserved.</span>
+        <span>Regulated by TEVTA Punjab &middot; Affiliation No. placeholder</span>
+      </div>
+    </div>
+  </footer>
+    <script src="../js/n8n-chat.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

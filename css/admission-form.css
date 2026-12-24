@@ -1,0 +1,646 @@
+/* GCT admission application form — scoped responsive grid/flex layout */
+.gct-admission-section {
+    padding: 58px 0;
+    background: linear-gradient(135deg, #eef5f8, #e8f5ef)
+}
+
+.gct-admission-section .section-head {
+    margin-bottom: 22px
+}
+
+.gct-admission-section .section-head p {
+    margin-top: 8px
+}
+
+#gct-admission-application {
+    --af-navy: #102A43;
+    --af-teal: #087E8B;
+    --af-green: #16875D;
+    --af-accent: #24B47E;
+    --af-muted: #64748B;
+    color: var(--af-navy)
+}
+
+#gct-admission-application * {
+    box-sizing: border-box
+}
+
+#gct-admission-application .layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0, 1fr) 245px;
+    gap: 16px;
+    align-items: start
+}
+
+#gct-admission-application .glass-panel {
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .72);
+    box-shadow: 0 14px 36px rgba(16, 42, 67, .12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px)
+}
+
+#gct-admission-application .sidebar {
+    padding: 18px 14px;
+    color: #fff;
+    background: linear-gradient(155deg, rgba(16, 42, 67, .97), rgba(8, 126, 139, .94))
+}
+
+#gct-admission-application .side-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 3px 5px 17px;
+    border-bottom: 1px solid rgba(255, 255, 255, .18)
+}
+
+#gct-admission-application .side-heading>i {
+    font-size: 28px;
+    color: #63efb5
+}
+
+#gct-admission-application .side-heading h2 {
+    margin: 0 0 5px;
+    color: #fff;
+    font-size: 16px
+}
+
+#gct-admission-application .side-heading p {
+    margin: 0;
+    color: #d4e9e8;
+    font-size: 11px;
+    line-height: 1.45
+}
+
+#gct-admission-application .steps {
+    display: grid;
+    gap: 5px;
+    margin: 15px 0
+}
+
+#gct-admission-application .step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 9px 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer
+}
+
+#gct-admission-application .step:hover {
+    background: rgba(255, 255, 255, .1)
+}
+
+#gct-admission-application .step.active {
+    border-color: rgba(116, 255, 199, .55);
+    background: rgba(36, 180, 126, .28)
+}
+
+#gct-admission-application .step-number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 29px;
+    width: 29px;
+    height: 29px;
+    border: 2px solid rgba(255, 255, 255, .8);
+    border-radius: 50%;
+    background: #e7f7f6;
+    color: #102a43;
+    font-weight: 800
+}
+
+#gct-admission-application .step.active .step-number {
+    background: #16875d;
+    color: white;
+    border-color: #7bffc5
+}
+
+#gct-admission-application .step-check {
+    margin-left: auto;
+    color: #80ffc1
+}
+
+#gct-admission-application .progress-card,
+#gct-admission-application .help-card {
+    margin-top: 14px;
+    padding: 13px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .09)
+}
+
+#gct-admission-application .progress-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700
+}
+
+#gct-admission-application .progress-top strong {
+    color: #65f2b2
+}
+
+#gct-admission-application .progress-track {
+    height: 9px;
+    margin-top: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .3)
+}
+
+#gct-admission-application .progress-fill {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #24b47e, #70ffc1);
+    transition: width .25s
+}
+
+#gct-admission-application .progress-caption {
+    margin-top: 7px;
+    color: #d7ece8;
+    text-align: center;
+    font-size: 10px
+}
+
+#gct-admission-application .help-card h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 14px
+}
+
+#gct-admission-application .help-card p {
+    margin: 5px 0;
+    color: #e0f1ee;
+    font-size: 10px
+}
+
+#gct-admission-application .help-card i {
+    width: 17px;
+    color: #8dffd0
+}
+
+#gct-admission-application .form-panel {
+    min-width: 0;
+    padding: 16px
+}
+
+#gct-admission-application .form-titlebar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 13px;
+    padding: 0 2px 13px;
+    border-bottom: 1px solid #dbe8e5
+}
+
+#gct-admission-application .form-title {
+    display: flex;
+    align-items: center;
+    gap: 11px
+}
+
+#gct-admission-application .title-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #e1f6eb;
+    color: #16875d;
+    font-size: 20px
+}
+
+#gct-admission-application .form-title h2 {
+    margin: 0 0 4px;
+    color: #102a43;
+    font-size: 20px
+}
+
+#gct-admission-application .form-title p {
+    margin: 0;
+    color: #64748b;
+    font-size: 11px
+}
+
+#gct-admission-application .required {
+    color: #dc2626
+}
+
+#gct-admission-application .session-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    border: 1px solid #cce5db;
+    border-radius: 12px;
+    background: #f2faf5;
+    color: #16875d;
+    font-size: 10px;
+    white-space: nowrap
+}
+
+#gct-admission-application .session-pill strong {
+    display: block;
+    color: #102a43;
+    font-size: 13px
+}
+
+#gct-admission-application .section {
+    margin: 0 0 10px;
+    overflow: hidden;
+    border: 1px solid #dce9e5;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, .65)
+}
+
+#gct-admission-application .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: linear-gradient(90deg, rgba(231, 247, 246, .95), rgba(255, 255, 255, .72));
+    color: #102a43;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer
+}
+
+#gct-admission-application .section-head .num {
+    display: grid;
+    place-items: center;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #16875d;
+    color: #fff;
+    font-size: 13px
+}
+
+#gct-admission-application .chevron {
+    margin-left: auto;
+    color: #087e8b;
+    transition: transform .2s
+}
+
+#gct-admission-application .section.collapsed .chevron {
+    transform: rotate(-90deg)
+}
+
+#gct-admission-application .section-body {
+    padding: 13px
+}
+
+#gct-admission-application .section.collapsed .section-body {
+    display: none
+}
+
+#gct-admission-application .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px
+}
+
+#gct-admission-application .field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0
+}
+
+#gct-admission-application .field label {
+    color: #19344d;
+    font-size: 11px;
+    font-weight: 750
+}
+
+#gct-admission-application .control {
+    width: 100%;
+    min-height: 39px;
+    padding: 8px 10px;
+    border: 1px solid #c5d7d9;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .86);
+    color: #102a43;
+    font: inherit;
+    font-size: 12px
+}
+
+#gct-admission-application .control:focus {
+    outline: 0;
+    border-color: #16875d;
+    box-shadow: 0 0 0 3px rgba(36, 180, 126, .14)
+}
+
+#gct-admission-application .upload-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px
+}
+
+#gct-admission-application .upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px;
+    border: 1px dashed #9fc6b8;
+    border-radius: 11px;
+    background: rgba(231, 247, 246, .65)
+}
+
+#gct-admission-application .upload-box>i {
+    color: #16875d;
+    font-size: 21px
+}
+
+#gct-admission-application .upload-box strong {
+    font-size: 11px;
+    color: #102a43
+}
+
+#gct-admission-application .upload-box small {
+    color: #64748b;
+    font-size: 10px
+}
+
+#gct-admission-application .upload-box input {
+    width: 100%;
+    max-width: 100%;
+    font-size: 10px
+}
+
+#gct-admission-application .form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid #dce9e5
+}
+
+#gct-admission-application .action-group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px
+}
+
+#gct-admission-application .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 39px;
+    padding: 9px 13px;
+    border: 1px solid #c6d9d7;
+    border-radius: 9px;
+    background: #fff;
+    color: #102a43;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer
+}
+
+#gct-admission-application .btn-green {
+    border-color: #16875d;
+    background: linear-gradient(120deg, #24b47e, #16875d);
+    color: #fff
+}
+
+#gct-admission-application .btn-light {
+    background: rgba(255, 255, 255, .75)
+}
+
+#gct-admission-application .btn:disabled {
+    opacity: .45;
+    cursor: not-allowed
+}
+
+#gct-admission-application .right-column {
+    display: grid;
+    gap: 13px
+}
+
+#gct-admission-application .right-card {
+    padding: 15px
+}
+
+#gct-admission-application .right-card h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    color: #102a43;
+    font-size: 13px
+}
+
+#gct-admission-application .right-card h3 i {
+    color: #16875d
+}
+
+#gct-admission-application .summary-list {
+    display: grid;
+    gap: 8px
+}
+
+#gct-admission-application .summary-row {
+    display: grid;
+    grid-template-columns: 17px 1fr auto;
+    align-items: center;
+    gap: 6px;
+    color: #334e63;
+    font-size: 10px
+}
+
+#gct-admission-application .summary-row>i {
+    color: #16875d
+}
+
+#gct-admission-application .summary-row strong {
+    font-weight: 700
+}
+
+#gct-admission-application .status {
+    color: #64748b;
+    font-size: 9px
+}
+
+#gct-admission-application .instructions {
+    display: grid;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+#gct-admission-application .instructions li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    color: #526879;
+    font-size: 10px;
+    line-height: 1.45
+}
+
+#gct-admission-application .instructions li i {
+    color: #16875d;
+    margin-top: 2px
+}
+
+#gct-admission-application .toast {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    max-width: min(380px, calc(100vw - 32px));
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, .7);
+    border-radius: 11px;
+    background: rgba(16, 42, 67, .92);
+    color: #fff;
+    font-size: 12px;
+    box-shadow: 0 12px 32px rgba(16, 42, 67, .22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: .2s
+}
+
+#gct-admission-application .toast.show {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+@media(max-width:1120px) {
+    #gct-admission-application .layout {
+        grid-template-columns: 220px minmax(0, 1fr)
+    }
+
+    #gct-admission-application .right-column {
+        grid-column: 1/-1;
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+}
+
+@media(max-width:760px) {
+    .gct-admission-section {
+        padding: 38px 0
+    }
+
+    #gct-admission-application .layout {
+        grid-template-columns: 1fr
+    }
+
+    #gct-admission-application .sidebar {
+        padding: 14px
+    }
+
+    #gct-admission-application .steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 5px
+    }
+
+    #gct-admission-application .step {
+        font-size: 0;
+        justify-content: center;
+        padding: 7px
+    }
+
+    #gct-admission-application .step-number {
+        flex-basis: 30px
+    }
+
+    #gct-admission-application .step-check {
+        display: none
+    }
+
+    #gct-admission-application .right-column {
+        grid-column: auto;
+        grid-template-columns: 1fr
+    }
+
+    #gct-admission-application .form-titlebar {
+        align-items: flex-start
+    }
+
+    #gct-admission-application .form-title h2 {
+        font-size: 17px
+    }
+
+    #gct-admission-application .session-pill {
+        font-size: 9px;
+        padding: 7px
+    }
+
+    #gct-admission-application .fields {
+        grid-template-columns: 1fr
+    }
+
+    #gct-admission-application .upload-grid {
+        grid-template-columns: 1fr
+    }
+
+    #gct-admission-application .form-actions {
+        align-items: stretch;
+        flex-direction: column
+    }
+
+    #gct-admission-application .action-group {
+        justify-content: stretch
+    }
+
+    #gct-admission-application .action-group .btn {
+        flex: 1
+    }
+}
+
+@media(max-width:420px) {
+    #gct-admission-application .form-titlebar {
+        flex-direction: column
+    }
+
+    #gct-admission-application .session-pill {
+        align-self: flex-start
+    }
+
+    #gct-admission-application .action-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr
+    }
+
+    #gct-admission-application #submitBtn {
+        grid-column: 1/-1
+    }
+}
+/* Red highlight only when JavaScript activates validation */
+#gct-admission-application .field-invalid {
+  border: 1.5px solid #dc2626 !important;
+  background-color: #fff5f5 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+/* Remove red highlight after correction */
+#gct-admission-application .field-invalid:valid {
+  border-color: #d1d5db !important;
+  background-color: #fff !important;
+  box-shadow: none !important;
+}

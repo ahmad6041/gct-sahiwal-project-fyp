@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Portal - Prof. CH. Naveed</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .portal-container {
+      display: flex;
+      width: 100%;
+      max-width: 1150px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      min-height: 650px;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(180deg, #113c4e 0%, #15556a 100%);
+      color: #ffffff;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .staff-badge {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #72e0a2;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 15px;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .profile-avatar-container {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      cursor: pointer;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      background-color: #cfd8dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.3s;
+    }
+
+    .avatar-wrapper:hover {
+      opacity: 0.85;
+      border-color: #72e0a2;
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .avatar-wrapper svg {
+      width: 35px;
+      height: 35px;
+      fill: #ffffff;
+    }
+
+    .teacher-name {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .teacher-info {
+      font-size: 12px;
+      color: #b0d4df;
+      margin-top: 3px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #d1e5ec;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-signout {
+      border: 1px solid #ffffff;
+      background: transparent;
+      color: #ffffff;
+      padding: 10px 24px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      width: fit-content;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn-signout:hover {
+      background: #ffffff;
+      color: #113c4e;
+    }
+
+    /* Main Content Styling */
+    .main-content {
+      flex: 1;
+      padding: 35px;
+      overflow-x: auto;
+      background-color: #fafbfc;
+    }
+
+    .header-tags {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .badge-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .sem-tag {
+      background-color: #e2f7eb;
+      color: #27ae60;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dept-tag {
+      background-color: #edf2f7;
+      color: #4a5568;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .date-display {
+      font-size: 13px;
+      color: #718096;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Tables Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      text-align: left;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      font-size: 13px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    th {
+      color: #718096;
+      font-weight: 600;
+      border-bottom: 2px solid #2c3e50;
+      background-color: #ffffff;
+    }
+
+    td {
+      color: #2d3748;
+    }
+
+    .status-badge {
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .status-confirmed { background-color: #e2f7eb; color: #27ae60; }
+    .status-pending { background-color: #fef3c7; color: #d97706; }
+    .status-noclass { background-color: #edf2f7; color: #718096; }
+    .status-risk { background-color: #fde8e8; color: #e74c3c; }
+
+    .btn-action {
+      background-color: #15556a;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+
+    .btn-action:hover {
+      background-color: #113c4e;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #cbd5e1;
+      color: #475569;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    /* Dashboard Widgets */
+    .widget-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .widget-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .widget-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 12px;
+    }
+
+    .widget-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+    }
+
+    .widget-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Timetable Grid & Cards */
+    .timetable-grid th, .timetable-grid td {
+      border: 1px solid #e2e8f0;
+      text-align: center;
+      vertical-align: middle;
+      height: 75px;
+    }
+
+    .time-slot-cell {
+      position: relative;
+      padding: 8px 18px 8px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+      width: 95%;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    }
+
+    .slot-ai { background-color: #dcfce7; color: #166534; }
+    .slot-ds { background-color: #dbeafe; color: #1e40af; }
+    .slot-db { background-color: #ccfbf1; color: #115e59; }
+    .slot-office { background-color: #f1f5f9; color: #475569; }
+
+    /* Delete Button for Timetable Slot */
+    .btn-del-slot {
+      position: absolute;
+      top: 2px;
+      right: 4px;
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px;
+    }
+
+    .btn-del-slot:hover {
+      color: #991b1b;
+    }
+
+    /* Add Lecture Form Panel */
+    .add-lecture-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 25px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+      align-items: end;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    input, select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+      background: #f8fafc;
+    }
+
+    input:focus, select:focus {
+      border-color: #15556a;
+      background: #ffffff;
+    }
+
+    /* Profile Upload Styling */
+    .profile-upload-section {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .large-avatar-wrapper {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background-color: #cfd8dc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      border: 3px solid #15556a;
+    }
+
+    .large-avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .large-avatar-wrapper svg {
+      width: 55px;
+      height: 55px;
+      fill: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="portal-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="staff-badge">TR-CS-101</div>
+
+        <!-- Sidebar Profile Avatar -->
+        <div class="profile-avatar-container">
+          <div class="avatar-wrapper" onclick="triggerPhotoUpload()" title="Click to upload DP">
+            <svg id="sidebarSvg" viewBox="0 0 24 24">
+              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+            </svg>
+            <img id="sidebarDp" alt="Profile Picture">
+          </div>
+          <div>
+            <div class="teacher-name">Prof. CH. Naveed</div>
+            <div class="teacher-info">Computer Information Technology Faculty</div>
+          </div>
+        </div>
+
+        <ul class="nav-menu">
+          <li class="nav-item active" onclick="showTab('daily-attendance', this)">Daily Attendance</li>
+          <li class="nav-item" onclick="showTab('weekly-timetable', this)">Weekly Timetable</li>
+          <li class="nav-item" onclick="showTab('student-reports', this)">Student Reports</li>
+          <li class="nav-item" onclick="showTab('principal-directives', this)">Principal Directives</li>
+          <li class="nav-item" onclick="showTab('profile-settings', this)">Profile Settings</li>
+          <li class="nav-item" onclick="window.location.href='/gct-sports/index.html'">Sports</li>
+          <li class="nav-item" onclick="window.location.href='/gct-library/index.html'">Library</li>
+        </ul>
+      </div>
+
+      <button class="btn-signout">Sign out</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <div class="header-tags">
+        <div class="badge-group">
+          <span class="sem-tag">SEMESTER 4</span>
+          <span class="dept-tag">CS FACULTY</span>
+        </div>
+        <div class="date-display">Date: 29-09-2026</div>
+      </div>
+
+      <!-- Hidden Input for DP Upload -->
+      <input type="file" id="dpInput" accept="image/*" style="display: none;" onchange="handleDpUpload(event)">
+
+      <!-- 1. Daily Attendance Section -->
+      <div id="daily-attendance" class="tab-section active">
+        <h2 class="section-title">Daily Attendance & Schedule</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Time Slot</th>
+              <th>Class/Room</th>
+              <th>Course</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>09:00 - 10:20</td>
+              <td>CL-2</td>
+              <td>CS-101 Introduction to AI</td>
+              <td><span class="status-badge status-confirmed">Class Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>10:30 - 11:50</td>
+              <td>Room 14</td>
+              <td>CS-201 Data Structures</td>
+              <td><span class="status-badge status-confirmed">Class Confirmed</span></td>
+            </tr>
+            <tr>
+              <td>13:00 - 14:20</td>
+              <td>CL-3</td>
+              <td>CS-301 Advanced Databases</td>
+              <td><span class="status-badge status-pending">Pending - Verify</span></td>
+            </tr>
+            <tr>
+              <td>14:30 - 15:50</td>
+              <td>Office 1B</td>
+              <td>Student Consultation</td>
+              <td><span class="status-badge status-noclass">No Class</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="widget-grid">
+          <div class="widget-card">
+            <div class="widget-title">Student Reports & Notices</div>
+            <div class="widget-item">
+              <div><strong>Urgent:</strong> Issue with Lab 3 equipment - <em>Ali (Roll #55)</em></div>
+              <a href="#" style="color:#15556a; font-weight:600;">View</a>
+            </div>
+            <div class="widget-item">
+              <div>Assignment extension request - <em>Sara (Roll #12)</em></div>
+              <a href="#" style="color:#15556a; font-weight:600;">View</a>
+            </div>
+          </div>
+
+          <div class="widget-card">
+            <div class="widget-title">Principal Directives (KM/Task)</div>
+            <div class="widget-item">
+              <div>
+                <strong>Task:</strong> Prepare Semester 5 curriculum overview<br>
+                <small style="color:#718096;">Due: Oct 15, 2026</small>
+              </div>
+              <label><input type="checkbox"> In Progress</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Weekly Timetable Section (With Add/Delete Functionality) -->
+      <div id="weekly-timetable" class="tab-section">
+        <h2 class="section-title">Weekly Timetable</h2>
+
+        <!-- Form Panel to Add New Lecture -->
+        <div class="add-lecture-card">
+          <h4 style="font-size:15px; color:#1e293b; margin-bottom:5px;">+ Add New Lecture Slot</h4>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Select Day</label>
+              <select id="lectureDay">
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Time Slot</label>
+              <select id="lectureTime">
+                <option value="row-1">09:00 - 10:20</option>
+                <option value="row-2">10:30 - 11:50</option>
+                <option value="row-3">13:00 - 14:20</option>
+                <option value="row-4">14:30 - 15:50</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Course Name</label>
+              <input type="text" id="lectureTitle" placeholder="e.g. CS-101 (AI)">
+            </div>
+
+            <div class="form-group">
+              <label>Room / Group</label>
+              <input type="text" id="lectureRoom" placeholder="e.g. CL-2, Group A">
+            </div>
+
+            <div class="form-group">
+              <label>Color Theme</label>
+              <select id="lectureStyle">
+                <option value="slot-ai">Green (AI)</option>
+                <option value="slot-ds">Blue (DS)</option>
+                <option value="slot-db">Teal (DB)</option>
+                <option value="slot-office">Gray (Office)</option>
+              </select>
+            </div>
+
+            <button class="btn-action" onclick="addLecture()">Add Lecture</button>
+          </div>
+        </div>
+
+        <!-- Timetable Table Grid -->
+        <table class="timetable-grid" id="timetableTable">
+          <thead>
+            <tr>
+              <th>Time Slot</th>
+              <th>Monday</th>
+              <th>Tuesday</th>
+              <th>Wednesday</th>
+              <th>Thursday</th>
+              <th>Friday</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr id="row-1">
+              <td><strong>09:00 - 10:20</strong></td>
+              <td>
+                <div class="time-slot-cell slot-ai">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  CS-101 (AI)<br><small>CL-2, Group A</small>
+                </div>
+              </td>
+              <td>
+                <div class="time-slot-cell slot-office">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  Office Hours<br><small>Office 1B</small>
+                </div>
+              </td>
+              <td>-</td>
+              <td>
+                <div class="time-slot-cell slot-ai">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  CS-101 (AI)<br><small>CL-2, Group A</small>
+                </div>
+              </td>
+              <td>-</td>
+            </tr>
+
+            <tr id="row-2">
+              <td><strong>10:30 - 11:50</strong></td>
+              <td>
+                <div class="time-slot-cell slot-ds">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  Lab: CS-201 (DS)<br><small>CL-3, Group B</small>
+                </div>
+              </td>
+              <td>-</td>
+              <td>
+                <div class="time-slot-cell slot-office">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  Office Hours<br><small>CL-2, Group B</small>
+                </div>
+              </td>
+              <td>-</td>
+              <td>
+                <div class="time-slot-cell slot-office">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  Office Hours<br><small>Office 1B</small>
+                </div>
+              </td>
+            </tr>
+
+            <tr id="row-3">
+              <td><strong>13:00 - 14:20</strong></td>
+              <td>-</td>
+              <td>-</td>
+              <td>
+                <div class="time-slot-cell slot-db">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  CS-301 (DB)<br><small>Room 14, Group A</small>
+                </div>
+              </td>
+              <td>
+                <div class="time-slot-cell slot-db">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  CS-301 (DB)<br><small>Room 14, Group A</small>
+                </div>
+              </td>
+              <td>
+                <div class="time-slot-cell slot-ds">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  Lab: CS-201 (DS)<br><small>CL-3, Group B</small>
+                </div>
+              </td>
+            </tr>
+
+            <tr id="row-4">
+              <td><strong>14:30 - 15:50</strong></td>
+              <td>
+                <div class="time-slot-cell slot-ai">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  CS-101 (AI)<br><small>Room 14, Group A</small>
+                </div>
+              </td>
+              <td>
+                <div class="time-slot-cell slot-db">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  CS-301 (DB)<br><small>Room 14, Group A</small>
+                </div>
+              </td>
+              <td>-</td>
+              <td>-</td>
+              <td>
+                <div class="time-slot-cell slot-ai">
+                  <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+                  CS-101 (AI)<br><small>Room 3, Group A</small>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. Student Reports Section -->
+      <div id="student-reports" class="tab-section">
+        <h2 class="section-title">Student Performance Reports</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>ID / Roll No</th>
+              <th>Technology</th>
+              <th>Attendance</th>
+              <th>Tests Failed</th>
+              <th>Fines</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ali Raza</td>
+              <td>CS-123</td>
+              <td>Computer IT</td>
+              <td>95%</td>
+              <td>8 / 1</td>
+              <td>PKR 500</td>
+              <td><span class="status-badge status-risk">At Risk</span></td>
+              <td><button class="btn-action">Generate Report</button></td>
+            </tr>
+            <tr>
+              <td>Ahmad Khan</td>
+              <td>CS-124</td>
+              <td>CS</td>
+              <td>95%</td>
+              <td>7 / 1</td>
+              <td>PKR 500</td>
+              <td><span class="status-badge status-confirmed">Good</span></td>
+              <td><button class="btn-action">Generate Report</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 4. Principal Directives Section -->
+      <div id="principal-directives" class="tab-section">
+        <h2 class="section-title">Principal Directives (KM/Task)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Priority</th>
+              <th>Directive Title</th>
+              <th>Target Dept</th>
+              <th>Issued Date</th>
+              <th>Due Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="status-badge status-risk">High</span></td>
+              <td>Task: Prepare Semester 5 curriculum overview</td>
+              <td>Mechanical Eng.</td>
+              <td>10 Sep 2026</td>
+              <td>15 Oct 2026</td>
+              <td>
+                <button class="btn-action">View/Reply</button>
+                <button class="btn-outline">Mark Read</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 5. Profile Settings Section -->
+      <div id="profile-settings" class="tab-section">
+        <h2 class="section-title">Profile Settings</h2>
+        
+        <div style="background: #ffffff; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+          
+          <div class="profile-upload-section">
+            <div class="large-avatar-wrapper" onclick="triggerPhotoUpload()" title="Click to change photo">
+              <svg id="settingsSvg" viewBox="0 0 24 24">
+                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+              </svg>
+              <img id="settingsDp" alt="Profile Picture">
+            </div>
+            <div>
+              <h4 style="font-size: 15px; color:#1e293b; margin-bottom: 5px;">Profile Picture</h4>
+              <button class="btn-action" onclick="triggerPhotoUpload()">Change Photo</button>
+              <p style="font-size: 11px; color:#718096; margin-top: 5px;">Supports PNG, JPG, or JPEG formats.</p>
+            </div>
+          </div>
+
+          <h3 style="font-size: 16px; margin-bottom: 15px; color: #1e293b;">Personal Information</h3>
+          
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" value="Prof. CH. Naveed">
+            </div>
+
+            <div class="form-group">
+              <label>Title/Designation</label>
+              <input type="text" value="Computer Information Technology Faculty">
+            </div>
+
+            <div class="form-group">
+              <label>Staff ID</label>
+              <input type="text" value="TR-CS-101" disabled style="background-color: #f1f5f9;">
+            </div>
+
+            <div class="form-group">
+              <label>Gender</label>
+              <select>
+                <option selected>Male</option>
+                <option>Female</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="margin-top: 20px; display: flex; gap: 10px;">
+            <button class="btn-action">Save All Changes</button>
+            <button class="btn-outline">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.querySelector('.btn-signout').addEventListener('click', () => {
+      window.location.href = 'login.html';
+    });
+
+    // Tab Switch Function
+    function showTab(tabId, element) {
+      const tabs = document.querySelectorAll('.tab-section');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      document.getElementById(tabId).classList.add('active');
+
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+    }
+
+    // DP Photo Upload Handler
+    function triggerPhotoUpload() {
+      document.getElementById('dpInput').click();
+    }
+
+    function handleDpUpload(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const imageUrl = e.target.result;
+
+          const sidebarDp = document.getElementById('sidebarDp');
+          const sidebarSvg = document.getElementById('sidebarSvg');
+          sidebarDp.src = imageUrl;
+          sidebarDp.style.display = 'block';
+          sidebarSvg.style.display = 'none';
+
+          const settingsDp = document.getElementById('settingsDp');
+          const settingsSvg = document.getElementById('settingsSvg');
+          settingsDp.src = imageUrl;
+          settingsDp.style.display = 'block';
+          settingsSvg.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Dynamic Lecture Add Functionality
+    function addLecture() {
+      const dayIndex = document.getElementById('lectureDay').value;
+      const timeRowId = document.getElementById('lectureTime').value;
+      const title = document.getElementById('lectureTitle').value.trim();
+      const room = document.getElementById('lectureRoom').value.trim();
+      const styleClass = document.getElementById('lectureStyle').value;
+
+      if (!title || !room) {
+        alert('Meharbani karke Course Name aur Room/Group dono likhein.');
+        return;
+      }
+
+      const targetRow = document.getElementById(timeRowId);
+      const targetCell = targetRow.cells[dayIndex];
+
+      // Add HTML content into selected cell
+      targetCell.innerHTML = `
+        <div class="time-slot-cell ${styleClass}">
+          <button class="btn-del-slot" onclick="deleteLecture(this)">&times;</button>
+          ${title}<br><small>${room}</small>
+        </div>
+      `;
+
+      // Clear Inputs
+      document.getElementById('lectureTitle').value = '';
+      document.getElementById('lectureRoom').value = '';
+    }
+
+    // Dynamic Lecture Delete Functionality
+    function deleteLecture(btnElement) {
+      if (confirm('Kya aap is lecture ko timetable se hatana chahte hain?')) {
+        const cell = btnElement.closest('td');
+        cell.innerHTML = '-';
+      }
+    }
+  </script>
+  <script src="js/n8n-chat.js"></script>
+</body>
+</html>

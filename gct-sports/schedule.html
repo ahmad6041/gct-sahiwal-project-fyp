@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Schedule – GCT Sahiwal</title>
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="schedule"><header class="nav" id="nav"></header>
+<section class="page-head"><h2>Match <span>Schedule</span></h2><p>Dates, venues and results for every inter-department event.</p></section>
+<main class="wrap"><div class="chips" id="chips"></div><div class="matches" id="list"></div></main>
+<div id="footer"></div><script src="common.js"></script>
+<script>
+const M=[
+{s:'Cricket',d:'05',m:'NOV',t:'Civil vs Electrical',v:'Main Ground',time:'10:00 AM',st:'up'},
+{s:'Football',d:'06',m:'NOV',t:'Mechanical vs Computer',v:'Football Ground',time:'02:00 PM',st:'up'},
+{s:'Basketball',d:'08',m:'NOV',t:'Chemical vs Textile',v:'Indoor Sports Hall',time:'11:30 AM',st:'up'},
+{s:'Badminton',d:'09',m:'NOV',t:'Semi-final 1',v:'Badminton Court',time:'09:00 AM',st:'up'},
+{s:'Cricket',d:'02',m:'NOV',t:'Computer vs Civil',v:'Main Ground',time:'10:00 AM',st:'live'},
+{s:'Football',d:'28',m:'OCT',t:'Electrical vs Textile',v:'Football Ground',time:'03:00 PM',st:'done',r:'Electrical won 2–1'},
+{s:'Basketball',d:'26',m:'OCT',t:'Mechanical vs Civil',v:'Indoor Sports Hall',time:'12:00 PM',st:'done',r:'Mechanical won 48–41'}];
+const sports=['All',...new Set(M.map(x=>x.s))];let cur='All';
+const chips=document.getElementById('chips'),list=document.getElementById('list');
+function draw(){
+ chips.innerHTML=sports.map(s=>`<button class="chip ${s===cur?'on':''}" data-s="${s}">${s}</button>`).join('');
+ const r=M.filter(x=>cur==='All'||x.s===cur);
+ list.innerHTML=r.length?r.map(x=>`<article class="match"><div class="date"><b>${x.d}</b><small>${x.m}</small></div><div><span class="badge ${x.st}">${x.st==='up'?'UPCOMING':x.st==='live'?'LIVE NOW':'COMPLETED'}</span><h3>${x.s}: ${x.t}</h3><p>${x.time} · ${x.v}${x.r?' · '+x.r:''}</p></div><a class="btn-view" href="${x.st==='up'?'../login.html?tab=register':'teams.html'}">${x.st==='up'?'REGISTER':'DETAILS'} <b>➜</b></a></article>`).join(''):'<div class="empty">No matches for this sport yet.</div>';
+ chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{cur=b.dataset.s;draw()});
+}
+draw();
+</script><script src="../js/n8n-chat.js"></script></body></html>

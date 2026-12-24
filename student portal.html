@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal - Ali Abbas</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f7f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .portal-container {
+      display: flex;
+      width: 100%;
+      max-width: 1100px;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      overflow: hidden;
+      min-height: 600px;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 280px;
+      background: linear-gradient(180deg, #113c4e 0%, #15556a 100%);
+      color: #ffffff;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .student-badge {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #72e0a2;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+
+    .student-name {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .student-info {
+      font-size: 13px;
+      color: #b0d4df;
+      margin-bottom: 30px;
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-item {
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      color: #d1e5ec;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .nav-item:hover, .nav-item.active {
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .btn-signout {
+      border: 1px solid #ffffff;
+      background: transparent;
+      color: #ffffff;
+      padding: 10px 24px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 14px;
+      width: fit-content;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+
+    .btn-signout:hover {
+      background: #ffffff;
+      color: #113c4e;
+    }
+
+    /* Main Content Styling */
+    .main-content {
+      flex: 1;
+      padding: 40px;
+      overflow-x: auto;
+    }
+
+    .semester-tag {
+      background-color: #e2f7eb;
+      color: #27ae60;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      color: #2c3e50;
+      margin-bottom: 25px;
+      font-weight: 700;
+    }
+
+    .tab-section {
+      display: none;
+    }
+
+    .tab-section.active {
+      display: block;
+    }
+
+    /* Tables Styling */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 14px 12px;
+      font-size: 14px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    th {
+      color: #7f8c8d;
+      font-weight: 600;
+      border-bottom: 2px solid #2c3e50;
+    }
+
+    td {
+      color: #34495e;
+    }
+
+    /* Badges & Highlights */
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .status-paid {
+      background-color: #e2f7eb;
+      color: #27ae60;
+    }
+
+    .status-pending {
+      background-color: #fde8e8;
+      color: #e74c3c;
+    }
+
+    .summary-text {
+      font-weight: 700;
+      font-size: 15px;
+      color: #2c3e50;
+      margin-top: 15px;
+    }
+
+    /* Timetable Grid Table */
+    .timetable-table {
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .timetable-table th, .timetable-table td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 4px;
+    }
+
+    .timetable-table th {
+      background-color: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .cell-title {
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .cell-sub {
+      color: #64748b;
+      font-size: 11px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="portal-container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div>
+        <div class="student-badge">CIT-231045</div>
+        <div class="student-name">Ali Abbas</div>
+        <div class="student-info">Computer Information Technology · Semester 4</div>
+
+        <ul class="nav-menu">
+          <li class="nav-item active" onclick="showTab('results', this)">Semester results</li>
+          <li class="nav-item" onclick="showTab('attendance', this)">Attendance record</li>
+          <li class="nav-item" onclick="showTab('fee', this)">Fee status</li>
+          <li class="nav-item" onclick="showTab('timetable', this)">Timetable</li>
+          <li class="nav-item" onclick="window.location.href='/gct-sports/index.html'">Sports</li>
+          <li class="nav-item" onclick="window.location.href='/gct-library/index.html'">Library</li>
+        </ul>
+      </div>
+
+      <button class="btn-signout">Sign out</button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+      <div class="semester-tag">SEMESTER 4</div>
+
+      <!-- 1. Semester Results -->
+      <div id="results" class="tab-section active">
+        <h2 class="section-title">Results</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Mid</th>
+              <th>Final (Grade)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Digital Logic Design</td>
+              <td>27/30</td>
+              <td>58/70 (A)</td>
+            </tr>
+            <tr>
+              <td>Applied Mathematics-III</td>
+              <td>24/30</td>
+              <td>49/70 (B+)</td>
+            </tr>
+            <tr>
+              <td>Data Structures (C++)</td>
+              <td>29/30</td>
+              <td>63/70 (A+)</td>
+            </tr>
+            <tr>
+              <td>Workshop Practice</td>
+              <td>28/30</td>
+              <td>60/70 (A)</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="summary-text">CGPA to date: 3.62 / 4.00</div>
+      </div>
+
+      <!-- 2. Attendance Record -->
+      <div id="attendance" class="tab-section">
+        <h2 class="section-title">Attendance Record</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Attendance (Last Month)</th>
+              <th>Overall (Semester)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Digital Logic Design</td>
+              <td>24/26 classes</td>
+              <td>92%</td>
+            </tr>
+            <tr>
+              <td>Applied Mathematics-III</td>
+              <td>22/26 classes</td>
+              <td>85%</td>
+            </tr>
+            <tr>
+              <td>Data Structures (C++)</td>
+              <td>26/26 classes</td>
+              <td>100%</td>
+            </tr>
+            <tr>
+              <td>Workshop Practice</td>
+              <td>18/20 classes</td>
+              <td>90%</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="summary-text">
+          Total Lectures to Date: 98 | Present: 90 | Absent: 8 | Overall Semester Attendance: 91.8%
+        </div>
+      </div>
+
+      <!-- 3. Fee Status -->
+      <div id="fee" class="tab-section">
+        <h2 class="section-title">Fee Status</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Fee Type</th>
+              <th>Due Date</th>
+              <th>Amount (PKR)</th>
+              <th>Fine (PKR)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Tuition Fee - Semester 4</td>
+              <td>Aug 15, 2026</td>
+              <td>45,000</td>
+              <td>0</td>
+              <td><span class="status-badge status-paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td>Library & Lab Charges</td>
+              <td>Aug 15, 2026</td>
+              <td>5,000</td>
+              <td>0</td>
+              <td><span class="status-badge status-paid">Paid</span></td>
+            </tr>
+            <tr>
+              <td>Examination Fee</td>
+              <td>Sep 25, 2026</td>
+              <td>3,500</td>
+              <td>500 <br><small style="color:#7f8c8d">(Late Fee Fine)</small></td>
+              <td><span class="status-badge status-pending">Pending</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="summary-text">Total Payable: PKR 4,000 (Including Late Fine)</div>
+      </div>
+
+      <!-- 4. Timetable -->
+      <div id="timetable" class="tab-section">
+        <h2 class="section-title">Weekly Timetable</h2>
+        <table class="timetable-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Monday</th>
+              <th>Tuesday</th>
+              <th>Wednesday</th>
+              <th>Thursday</th>
+              <th>Friday</th>
+              <th>Saturday</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>08</strong></td>
+              <td><div class="cell-title">CIT-315 | CL2</div><div class="cell-sub">Samiullah Durrani</div></td>
+              <td><div class="cell-title">CIT-313 | CL2</div><div class="cell-sub">Samiullah Durrani</div></td>
+              <td><div class="cell-title">CIT-343 | Lab</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-312 | R108</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-361 | CL3</div><div class="cell-sub">Zia Fazal</div></td>
+              <td><div class="cell-title">CIT-392 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+            </tr>
+            <tr>
+              <td><strong>09</strong></td>
+              <td><div class="cell-title">CIT-315 | CL2</div><div class="cell-sub">Samiullah Durrani</div></td>
+              <td><div class="cell-title">CIT-313 | CL2</div><div class="cell-sub">Samiullah Durrani</div></td>
+              <td><div class="cell-title">CIT-343 | Lab</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-372 | R108</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-361 | CL5</div><div class="cell-sub">Zia Fazal</div></td>
+              <td><div class="cell-title">CIT-392 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td><div class="cell-title">R10B</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-315 | CL2</div><div class="cell-sub">Samiullah Durrani</div></td>
+              <td><div class="cell-title">CIT-343 | Lab</div><div class="cell-sub">Farthan Ali Khan</div></td>
+              <td><div class="cell-title">CIT-343 | R100</div><div class="cell-sub">Vil-ES</div></td>
+              <td><div class="cell-title">Gen301 | CL3</div><div class="cell-sub">Soil Lab</div></td>
+              <td><div class="cell-title">CIT-392 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+            </tr>
+            <tr>
+              <td><strong>11</strong></td>
+              <td><div class="cell-title">CIT-314 | CL6</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-314 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-392 | CLB</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-332 | CL1</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-361 | CL5</div><div class="cell-sub">Zia Fazal</div></td>
+              <td><div class="cell-title">CIT-314 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+            </tr>
+            <tr>
+              <td><strong>12</strong></td>
+              <td><div class="cell-title">CIT-314 | CL6</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-314 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-343</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-322 | CL1</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-372 | CL1</div><div class="cell-sub">Vol-Huma</div></td>
+              <td><div class="cell-title">CIT-312 | CL6</div><div class="cell-sub">Vol-Hamza</div></td>
+            </tr>
+            <tr>
+              <td><strong>13</strong></td>
+              <td><div class="cell-title">CIT-314 | CL6</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-314 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-392 | CLB</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-322 | CL1</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-372 | CL1</div><div class="cell-sub">Vol-Huma</div></td>
+              <td><div class="cell-title">CIT-312 | CL6</div><div class="cell-sub">Vol-Hamza</div></td>
+            </tr>
+            <tr>
+              <td><strong>14</strong></td>
+              <td><div class="cell-title">CIT-314 | CL6</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-314 | CL1</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-392 | CLB</div><div class="cell-sub">Vol-Naveed</div></td>
+              <td><div class="cell-title">CIT-322 | CL1</div><div class="cell-sub">Vol-Tayyab</div></td>
+              <td><div class="cell-title">CIT-372 | CL1</div><div class="cell-sub">Vol-Huma</div></td>
+              <td><div class="cell-title">CIT-312 | CL6</div><div class="cell-sub">Vol-Hamza</div></td>
+            </tr>
+            <tr>
+              <td><strong>15</strong></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td><div class="cell-title">CIT-372 | CL1</div><div class="cell-sub">Vol-Huma</div></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.querySelector('.btn-signout').addEventListener('click', () => {
+      window.location.href = 'login.html';
+    });
+
+    function showTab(tabId, element) {
+      // All tab sections hide karna
+      const tabs = document.querySelectorAll('.tab-section');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      // Selected tab show karna
+      document.getElementById(tabId).classList.add('active');
+
+      // Sidebar menu items active state update karna
+      const navItems = document.querySelectorAll('.nav-item');
+      navItems.forEach(item => item.classList.remove('active'));
+      element.classList.add('active');
+    }
+  </script>
+  <script src="js/n8n-chat.js"></script>
+</body>
+</html>

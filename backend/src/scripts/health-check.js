@@ -1,0 +1,1 @@
+require('../config/env');const pool=require('../config/db');(async()=>{const [r]=await pool.query('SELECT 1 AS ok');console.log(r[0].ok===1?'Database connection OK':'Database check failed');await pool.end();})().catch(e=>{console.error(e.message);process.exit(1);});

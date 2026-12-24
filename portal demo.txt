@@ -1,0 +1,14 @@
+Teacher
+sir Naveed
+ID = GCT010035
+password = naveedGCT010035
+
+Student
+id = 24CT114
+password = Ahmad24CT114
+
+id = 24CT140
+password = haseeb24CT140
+
+id = 24CT119
+password = Farhan24CT119

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Login · Government College of Technology</title>
+  <meta name="description"
+    content="Role-based sign-in for Government College of Technology's admin, teacher, and student portals.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+
+<body class="home-page">
+  <div class="home-hero-shell">
+  <!-- header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/college logo.jpg" alt="Government College of Technology Sahiwal crest" class="brand-mark">
+        <span class="brand-text">Government College<br>of Technology, Sahiwal
+          <small>AFFILIATED WITH TEVTA</small>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-submenu">
+          <a href="about.html">About</a>
+          <ul class="nav-submenu">
+            <li><a href="about.html#about">About GCT</a></li>
+            <li><a href="about.html#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="about.html#programs">Programs</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="about.html#tender">Tenders &amp; Procurement</a></li>
+          </ul>
+        </li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="gct-sports/index.html">Sports</a></li>
+        <li><a href="gct-library/index.html">Library</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li class="has-submenu">
+          <a href="admissions.html">Admissions &amp; Notices</a>
+          <ul class="nav-submenu">
+            <li><a href="admissions.html#apply">Apply</a></li>
+            <li><a href="admissions.html#eligibility">Eligibility</a></li>
+            <li><a href="admissions.html#notices">Notices</a></li>
+            <li><a href="admissions.html#documents">Documents</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">portal</a></li>
+        </ul>
+      </nav>
+      <img src="assets/logo/tevta.png" alt="TEVTA crest" class="brand-mark brand-mark-right">
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <section class="auth-shell">
+    <div class="auth-side">
+      <div class="auth-side-grid"></div>
+      <div class="auth-side-content">
+        <div class="hero-eyebrow" style="color:#5EEAB0;">GCT SAHIWAL PORTAL</div>
+        <h1 style="color:#fff;">Access your college account with confidence.</h1>
+        <p style="color:#C9DAF4;">One sign-in for administrators, teachers, and students &mdash; each with a
+          dashboard built for their role.</p>
+        <div class="auth-stats">
+          <div class="auth-stat">
+            <div class="num">1,400+</div>
+            <div class="label">Students</div>
+          </div>
+          <div class="auth-stat">
+            <div class="num">42</div>
+            <div class="label">Faculty</div>
+          </div>
+          <div class="auth-stat">
+            <div class="num">6</div>
+            <div class="label">Departments</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <h2 style="margin-bottom:0.2rem;">Welcome back</h2>
+        <p class="form-note" style="margin-bottom:1.8rem;">Select your role and sign in.</p>
+
+        <form id="login-form" novalidate>
+          <div class="form-field">
+            <label for="login-email">Email / Employee ID / Roll Number</label>
+            <input type="text" id="login-email" name="identifier" placeholder="Enter email, employee ID or roll number" autocomplete="username" required>
+          </div>
+          <div class="form-field" style="position:relative;">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" placeholder="Enter your password" autocomplete="current-password" minlength="8" required>
+            <button type="button" id="toggle-password" class="password-toggle" aria-label="Show password">Show</button>
+          </div>
+
+          <div class="signing-note">
+            Signing in as <strong id="role-label-inline">Admin</strong>
+          </div>
+
+          <button type="submit" class="btn btn-solid" style="width:100%;justify-content:center;" id="login-submit">
+            Sign in as <span id="role-label-btn">Admin</span> &rarr;
+          </button>
+
+          <p id="login-note" class="form-note mt-lg" role="status"></p>
+          
+        </form>
+
+        <p class="form-note" style="margin-top:1.4rem;">New to the portal? <a href="contact.html">Contact the
+            registrar&rsquo;s office</a></p>
+
+        <div class="role-select-label">SELECT ROLE</div>
+        <div class="role-grid">
+          <button type="button" class="role-tile active" id="admin" data-role="admin" data-target="admin-dashboard.html">
+            <span class="role-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" />
+              </svg>
+            </span>
+            Admin
+          </button>
+          <button type="button" class="role-tile" data-role="teacher" data-target="teacher-dashboard.html">
+            <span class="role-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 5h11a3 3 0 013 3v11H7a3 3 0 01-3-3z" />
+                <path d="M4 5v13" />
+              </svg>
+            </span>
+            Teacher
+          </button>
+          <button type="button" class="role-tile" data-role="student" data-target="student-dashboard.html">
+            <span class="role-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 9l10-5 10 5-10 5z" />
+                <path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5" />
+              </svg>
+            </span>
+            Student
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GOVERNMENT COLLEGE OF TECHNOLOGY, SAHIWAL</h4>
+          <p class="small">A public-sector technical institution affiliated with the Technical Education &amp; Vocational Training Authority (TEVTA), Punjab, offering three-year Diploma of Associate Engineering (DAE) programs.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>SITE</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About the college</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="admissions.html">Admissions &amp; notices</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>STUDENTS</h4>
+          <ul>
+            <li><a href="login.html">Attendance</a></li>
+            <li><a href="gct-library/index.html">Library</a></li>
+            <li><a href="gct-sports/index.html">Sports</a></li>
+            <li><a href="login.html">Student portal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CONTACT</h4>
+          <ul>
+            <li>Old Harapa Rd, Sahiwal, 57040</li>
+            <li>040-4552630</li>
+            <li>info@gct-sahiwal.edu.pk</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Government College of Technology. All rights reserved.</span>
+        <span>Regulated by TEVTA Punjab &middot; Affiliation No. placeholder</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+<script src="js/n8n-chat.js"></script>
+</body>
+
+</html>

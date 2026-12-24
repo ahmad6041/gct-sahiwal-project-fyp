@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact · Government College of Technology</title>
+  <meta name="description" content="Contact the registrar's office at Government College of Technology.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+</head>
+
+<body class="home-page">
+  <div class="home-hero-shell">
+  <!-- header -->
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="brand">
+        <img src="assets/logo/college logo.jpg" alt="Government College of Technology Sahiwal crest" class="brand-mark">
+        <span class="brand-text">Government College<br>of Technology, Sahiwal
+          <small>AFFILIATED WITH TEVTA</small>
+        </span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="has-submenu">
+          <a href="about.html">About</a>
+          <ul class="nav-submenu">
+            <li><a href="about.html#about">About GCT</a></li>
+            <li><a href="about.html#mission-vision">Mission &amp; Vision</a></li>
+            <li><a href="about.html#programs">Programs</a></li>
+            <li><a href="about.html#facilities">Facilities</a></li>
+            <li><a href="about.html#tender">Tenders &amp; Procurement</a></li>
+          </ul>
+        </li>
+        <li><a href="programs.html">Programs</a></li>
+        <li><a href="gct-sports/index.html">Sports</a></li>
+        <li><a href="gct-library/index.html">Library</a></li>
+        <li><a href="faculty.html">Faculty</a></li>
+        <li class="has-submenu">
+          <a href="admissions.html">Admissions &amp; Notices</a>
+          <ul class="nav-submenu">
+            <li><a href="admissions.html#apply">Apply</a></li>
+            <li><a href="admissions.html#eligibility">Eligibility</a></li>
+            <li><a href="admissions.html#notices">Notices</a></li>
+            <li><a href="admissions.html#documents">Documents</a></li>
+          </ul>
+        </li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="login.html">portal</a></li>
+        </ul>
+      </nav>
+      <img src="assets/logo/tevta.png" alt="TEVTA crest" class="brand-mark brand-mark-right">
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </header>
+  <section class="hero" style="border-bottom-width:4px;">
+    <div class="container" style="grid-template-columns:1fr;">
+      <div>
+        <div class="hero-eyebrow">CONTACT</div>
+        <h1>Reach the registrar&rsquo;s office.</h1>
+        <p>For admissions queries, document verification, or general enquiries, use the form below or the details on the
+          right.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <section class="reveal">
+    <div class="container grid-2">
+      <div class="panel">
+        <h3>Send a message</h3>
+        <form id="contact-form" novalidate>
+          <div class="form-field">
+            <label for="cf-name">Full name</label>
+            <input type="text" id="cf-name" name="name" required>
+            <div class="form-error">Please enter your name.</div>
+          </div>
+          <div class="form-field">
+            <label for="cf-email">Email address</label>
+            <input type="email" id="cf-email" name="email" required>
+            <div class="form-error">Please enter a valid email address.</div>
+          </div>
+          <div class="form-field">
+            <label for="cf-subject">Subject</label>
+            <select id="cf-subject" name="subject" required>
+              <option value="">Select one</option>
+              <option>Admissions enquiry</option>
+              <option>Document verification</option>
+              <option>Fee &amp; scholarship</option>
+              <option>Other</option>
+            </select>
+            <div class="form-error">Please choose a subject.</div>
+          </div>
+          <div class="form-field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" rows="5" required></textarea>
+            <div class="form-error">Please enter a message.</div>
+          </div>
+          <button type="submit" class="btn btn-solid">Send message</button>
+          <p id="contact-status" class="form-note" style="margin-top:1rem;" role="status"></p>
+        </form>
+      </div>
+      <div class="panel">
+        <h3>Office details</h3>
+        <div class="contact-info-item">
+          <span class="icon-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg></span>
+          <p><strong>Address</strong><br>Government College of Technology<br>Old Harapa Rd, Sahiwal, 57040</p>
+        </div>
+        <div class="contact-info-item">
+          <span class="icon-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path
+                d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6 19.8 19.8 0 01-3.1-8.7A2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.3 1.8.6 2.7a2 2 0 01-.5 2.1L8 9.7a16 16 0 006 6l1.2-1.2a2 2 0 012.1-.5c.9.3 1.8.5 2.7.6a2 2 0 011.7 2z" />
+            </svg></span>
+          <p><strong>Phone</strong><br>040-4552630</p>
+        </div>
+        <div class="contact-info-item">
+          <span class="icon-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M4 4h16v16H4z" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg></span>
+          <p><strong>Email</strong><br>info@gct-sahiwal.edu.pk</p>
+        </div>
+        <div class="contact-info-item">
+          <span class="icon-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg></span>
+          <p><strong>Office hours</strong><br>Monday&ndash;Saturday, 8:00 AM&ndash;2:00 PM</p>
+        </div>
+        <div class="contact-map">
+    <iframe
+        src="https://www.google.com/maps?q=30.652179,73.081835&17z=17&output=embed"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>GOVERNMENT COLLEGE OF TECHNOLOGY, SAHIWAL</h4>
+          <p class="small">A public-sector technical institution affiliated with the Technical Education &amp; Vocational Training Authority (TEVTA), Punjab, offering three-year Diploma of Associate Engineering (DAE) programs.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/><path d="M10 9v12M10 13a4 4 0 018 0v8"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>SITE</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About the college</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="admissions.html">Admissions &amp; notices</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>STUDENTS</h4>
+          <ul>
+            <li><a href="login.html">Attendance</a></li>
+            <li><a href="gct-library/index.html">Library</a></li>
+            <li><a href="gct-sports/index.html">Sports</a></li>
+            <li><a href="login.html">Student portal</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>CONTACT</h4>
+          <ul>
+            <li>Old Harapa Rd, Sahiwal, 57040</li>
+            <li>040-4552630</li>
+            <li>info@gct-sahiwal.edu.pk</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Government College of Technology. All rights reserved.</span>
+        <span>Regulated by TEVTA Punjab &middot; Affiliation No. placeholder</span>
+      </div>
+    </div>
+  </footer>
+  <script src="js/api-client.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/n8n-chat.js"></script>
+</body>
+
+</html>

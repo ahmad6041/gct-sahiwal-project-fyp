@@ -1,0 +1,1 @@
+const config=require('./config/env');const app=require('./app');const pool=require('./config/db');const server=app.listen(config.port,'0.0.0.0',()=>console.log(`GCT API listening on ${config.port}`));async function shutdown(){console.log('Shutting down...');server.close(async()=>{await pool.end();process.exit(0);});}process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);

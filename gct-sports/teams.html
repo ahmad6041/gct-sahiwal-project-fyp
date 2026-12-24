@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Teams – GCT Sahiwal</title>
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="teams"><header class="nav" id="nav"></header>
+<section class="page-head"><h2>Our <span>Teams</span></h2><p>Meet the squads representing GCT Sahiwal.</p></section>
+<main class="wrap"><div class="tgrid" id="tg"></div></main>
+<div class="modal" id="modal"><div class="mbox"><h3 id="mt"></h3><p id="mc"></p><ol id="ml"></ol><a class="btn-view" href="../login.html?tab=register" style="margin-bottom:10px">JOIN THIS TEAM <b>➜</b></a><button class="btn-view" id="mx" style="background:#7a8ea3">CLOSE</button></div></div>
+<div id="footer"></div><script src="common.js"></script>
+<script>
+const T=[
+{n:'CRICKET CLUB',img:'cricket',ic:'🏏',c:'navy',cap:'Ali Raza',coach:'Coach Imran',p:15,w:12,pl:['Ali Raza (C)','Usman Tariq','Hamza Khan','Bilal Ahmed','Zain Abbas','Faizan Ali','Hassan Raza']},
+{n:'FOOTBALL LEAGUE',img:'football',ic:'⚽',c:'green',cap:'Talha Mehmood',coach:'Coach Shahid',p:18,w:9,pl:['Talha Mehmood (C)','Ahmad Nawaz','Saad Iqbal','Umar Farooq','Haris Javed','Adeel Khan','Rizwan Ali']},
+{n:'BASKETBALL TEAM',img:'basketball',ic:'🏀',c:'navy',cap:'Danish Malik',coach:'Coach Tariq',p:12,w:7,pl:['Danish Malik (C)','Shoaib Akram','Waqas Ahmed','Noman Ali','Kashif Raza','Owais Khan']},
+{n:'BADMINTON SQUAD',img:'badminton',ic:'🏸',c:'green',cap:'Ayesha Noor',coach:'Coach Sana',p:10,w:8,pl:['Ayesha Noor (C)','Hira Fatima','Moeez Ahmad','Junaid Ali','Rabia Khan','Talal Hussain']}];
+tg.innerHTML=T.map((t,i)=>`<article class="card tcard"><div class="ph"><img src="assets/${t.img}.jpg" alt="${t.n}"><span class="ico ${t.c}">${t.ic}</span></div><h3>${t.n}</h3><p>Captain: ${t.cap}<br>${t.coach}</p><div class="stats"><span><b>${t.p}</b>Players</span><span><b>${t.w}</b>Wins</span></div><button class="btn-view" data-i="${i}">VIEW ROSTER <b>➜</b></button></article>`).join('');
+tg.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=T[b.dataset.i];mt.textContent=t.n;mc.textContent=t.coach+' · '+t.p+' players (sample list)';ml.innerHTML=t.pl.map(x=>`<li>${x}</li>`).join('');modal.classList.add('open')};
+mx.onclick=()=>modal.classList.remove('open');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+</script><script src="../js/n8n-chat.js"></script></body></html>

@@ -1,0 +1,16 @@
+<svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Government College of Technology crest placeholder">
+  <circle cx="40" cy="40" r="38" fill="#0B2A52"/>
+  <circle cx="40" cy="40" r="38" fill="none" stroke="#0D9C68" stroke-width="2"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <!-- gear -->
+    <circle cx="40" cy="40" r="15"/>
+    <circle cx="40" cy="40" r="6" fill="#ffffff" stroke="none"/>
+    <g id="teeth">
+      <rect x="37" y="16" width="6" height="8"/>
+      <rect x="37" y="56" width="6" height="8"/>
+      <rect x="16" y="37" width="8" height="6"/>
+      <rect x="56" y="37" width="8" height="6"/>
+    </g>
+  </g>
+  <path d="M40 12 L44 20 L36 20 Z" fill="#0D9C68"/>
+</svg>
